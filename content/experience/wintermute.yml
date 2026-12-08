@@ -1,0 +1,25 @@
+company: Wintermute Solutions
+url: https://wintermutesolutions.dev/
+start: 2026-11
+role:
+  en: Senior Software Engineer
+  es: Ingeniero de Software Senior
+summary:
+  en:
+    - Leveraging the use of AI workflows for the software development lifecycle.
+  es:
+    - Potenciando el uso de flujos de trabajo de AI para el ciclo de vida de desarrollo de software.
+stack:
+  [
+    Claude Code,
+    Angular 22,
+    TypeScript,
+    DaisyUI,
+    Vitest,
+    Playwright,
+    Storybook,
+    Docker,
+    Windows,
+    GitLab,
+    Plane,
+  ]

@@ -46,7 +46,8 @@ export default defineContentConfig({
         company: z.string(),
         url: z.string().url().optional(),
         start: month,
-        end: month,
+        // None while I still work there.
+        end: month.optional(),
         role: localized(z.string()),
         summary: localized(z.array(z.string())),
         stack: z.array(z.string()).default([]),
