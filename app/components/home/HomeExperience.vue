@@ -333,7 +333,7 @@ function blur(slug: string) {
     <div class="experience__body" grid gap="x-block">
       <div class="experience__rail" aria-hidden="true" flex="~ col" items="center" gap="tight" typeset="code"
         text="sm muted">
-        <span class="tabular-nums">{{ lastYear }}</span>
+        <span class="tabular-nums">{{ roles[0]?.current ? $t('uses.now') : lastYear }}</span>
         <div ref="band" class="experience__band" :data-state="state" :data-scrubbing="scrubbed || undefined" flex="~ col 1" @pointerdown="scrubStart"
           @pointermove="scrubMove" @pointerup="scrubEnd" @pointercancel="scrubEnd" @click.capture="scrubClick">
           <!-- Pointer shortcuts to the links on the roles themselves, so kept out of the tab
@@ -374,7 +374,8 @@ function blur(slug: string) {
             <time :datetime="role.start">{{ formatMonth(role.start) }}</time>
             <span aria-hidden="true">&ensp;–&ensp;</span>
             <span class="sr-only">–</span>
-            <time :datetime="role.end">{{ formatMonth(role.end) }}</time>
+            <template v-if="role.current">{{ $t('uses.now') }}</template>
+            <time v-else :datetime="role.end">{{ formatMonth(role.end) }}</time>
           </p>
           <div grid gap="tight">
             <h3 class="experience__piece" style="--j: 1" m="0">

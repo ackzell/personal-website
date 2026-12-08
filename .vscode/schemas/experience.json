@@ -67,7 +67,6 @@
   "required": [
     "company",
     "start",
-    "end",
     "role",
     "summary"
   ],
