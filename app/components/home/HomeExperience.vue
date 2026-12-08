@@ -54,7 +54,11 @@ const scrubbed = ref<string>()
 // light waits off, so it comes on, and is heard, as the band settles in to
 // be read, not on the scroll after. Focus and a scrub light it regardless.
 const stuck = ref(false)
-const lit = computed(() => focused.value ?? scrubbed.value ?? (stuck.value ? reading.value : undefined))
+// The first role can be too short to reach the reading line once the rail
+// sticks: it holds the light until it's half gone under the header.
+const opening = ref(false)
+const read = computed(() => opening.value && !travelling.value ? props.roles[0]?.slug : reading.value)
+const lit = computed(() => focused.value ?? scrubbed.value ?? (stuck.value ? read.value : undefined))
 // pending: hidden, waiting to scroll in. drawn: fields grown to full.
 const state = ref<'drawn' | 'pending'>('drawn')
 
@@ -81,7 +85,10 @@ function checkStuck() {
   const first = entries.value?.[0]
   const rail = band.value?.parentElement
   if (!first || !rail) return
-  stuck.value = first.getBoundingClientRect().top <= Number.parseFloat(getComputedStyle(rail).top) + 2
+  const { top, height } = first.getBoundingClientRect()
+  const line = Number.parseFloat(getComputedStyle(rail).top)
+  stuck.value = top <= line + 2
+  opening.value = top + height / 2 > line
 }
 onMounted(checkStuck)
 
